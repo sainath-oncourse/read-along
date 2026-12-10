@@ -49,7 +49,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .read.wide{max-width:980px}
 .pg .pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#c9c2c6;font-size:13px}
 .pvs{position:absolute;background:rgba(122,46,110,.09);border-radius:2px;pointer-events:none}
-.pvw{position:absolute;background:rgba(255,196,0,.5);mix-blend-mode:multiply;border-radius:3px;box-shadow:0 0 0 2px rgba(255,196,0,.5);pointer-events:none;transition:left .12s,top .12s,width .12s,height .12s}
+.pvw{position:absolute;background:rgba(255,196,0,.5);mix-blend-mode:multiply;border-radius:3px;box-shadow:0 0 0 2px rgba(255,196,0,.5);pointer-events:none}
 .ocrnote div{flex:1}.ocrnote b{font-weight:600;display:block}.ocrnote small{color:var(--mute);font-size:12.5px}
 .pdfbtn.sm{padding:7px 11px;font-size:13px;border-style:solid;flex:none}
 .msg{font-size:14px;color:var(--mute);margin:12px 4px 0;min-height:21px;display:flex;align-items:center;gap:8px}
@@ -90,7 +90,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .foot{margin-top:28px;font-size:12.5px;color:var(--mute);text-align:center}
 
 /* ---------- reader ---------- */
-.top{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s;padding-top:env(safe-area-inset-top,0px)}
+.top{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s;padding-top:env(safe-area-inset-top,0px)}
 .top.sc{border-bottom-color:var(--line)}
 .top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px;height:56px}
 .ib{border:0;background:transparent;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;text-decoration:none}
@@ -116,13 +116,13 @@ article figure{margin:1.6em 0}
 article figure img{width:100%;border-radius:14px;display:block;background:var(--card)}
 article .cap{font:14.5px/1.5 var(--sans);color:var(--mute);margin:-.6em 0 1.6em}
 article pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace;background:var(--card);padding:14px;border-radius:12px}
-.s{cursor:pointer;border-radius:5px;transition:background-color .3s,color .3s,box-shadow .3s}
+.s{cursor:pointer;border-radius:5px}
 @media (hover:hover){.s:hover{background-color:rgba(122,46,110,.06)}}
 .focus .s{color:#b3aab4}
 .focus .s.done{color:var(--ink2)}
 .focus .s.on{color:var(--ink)}
 .s.on{background-color:rgba(var(--hl),.24);box-shadow:0 0 0 .14em rgba(var(--hl),.24);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.w{border-radius:4px;transition:background-color .08s}
+.w{border-radius:4px}
 .w.on{background-color:rgba(var(--hl),.95);box-shadow:0 0 0 .1em rgba(var(--hl),.95);color:#000}
 .done-card{margin-top:40px;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;background:var(--card)}
 .done-card b{font:500 22px var(--disp);display:block;margin-bottom:6px}
@@ -130,7 +130,7 @@ article pre{white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace;background
 
 /* ---------- player ---------- */
 .player{position:fixed;left:50%;bottom:calc(12px + var(--safe-b));transform:translateX(-50%);width:min(640px,calc(100% - 20px));z-index:6;
- background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;
+ background:#fff;border:1px solid var(--line);border-radius:26px;
  box-shadow:0 18px 50px -14px rgba(50,20,50,.28),0 2px 6px rgba(0,0,0,.04);padding:14px 16px 12px}
 .track{position:relative;height:22px;cursor:pointer;touch-action:none}
 .track .rail{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:#eee7ea}
@@ -230,8 +230,8 @@ details.dev summary::after{content:" ▾"}
   </div>
   <details class="tip" id="tip"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg>About the voices</summary>
     <p>The voices are free, open-source AI voices that run on your own phone or laptop. Nothing is sent anywhere and nothing is charged.</p>
-    <p><b>Studio voices</b> sound the most human. They need a newer browser (Chrome on a laptop, or Safari on iOS 26) and a one-time 330 MB download, so use Wi-Fi the first time.</p>
-    <p><b>Light voices</b> work on any phone. Each is a one-time download of about 60 MB.</p>
+    <p><b>Studio voices</b> sound the most human. They are for laptops only (Chrome works best) and need a one-time 330 MB download, so use Wi-Fi the first time.</p>
+    <p><b>Light voices</b> work on any phone and are the default there. The first one is a one-time download of about 90 MB; each extra voice is about 60 MB.</p>
     <p>After the first download, the voice starts instantly and works offline. Change voice from the <b>Voice</b> button while listening.</p>
   </details>
   <p class="foot">Free. Your articles and progress stay on this device.</p>
@@ -294,6 +294,8 @@ const fav=u=>String(u).startsWith('pdf:')?PDF_ICON:`https://www.google.com/s2/fa
 const synth=window.speechSynthesis;
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
 const SPEEDS=[0.8,0.9,1,1.1,1.25,1.5,1.75];
+// Phones and tablets: no Studio voices (a 330 MB GPU model is what made phones heat up and stall)
+const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))||matchMedia('(pointer:coarse)').matches;
 
 let doc=null,sents=[],idx=0,playing=false,gen=0,curWord=null,fallbackT=null,gotBoundary=false,userScrollAt=0,lastAct=0,wake=null,voices=[];
 
@@ -444,6 +446,7 @@ async function extractPDF(pdf,file,id,onPage){
 /* ---------- scanned PDFs: turn page pictures into text on the device (Tesseract, free) ---------- */
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js';
 let ocrRun=null,waitingMore=false;
+const ocrAhead=d=>{const at=doc===d&&sents[Math.min(idx,sents.length-1)]?sents[Math.min(idx,sents.length-1)].page||1:d.ocr.done;return at+(PHONE?3:6)};
 async function loadPDF(file){
   const pdfjs=await import(PDFJS+'pdf.min.mjs');
   pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';
@@ -493,8 +496,12 @@ async function startOCR(pdf,d,onFirst){
   let first=false;
   try{
     for(let n=d.ocr.done+1;n<=d.ocr.total&&!run.cancel;n++){
+      // stay at most a few pages ahead of where they are listening, instead of grinding through the whole book
+      let away=0;
+      while(!run.cancel&&first&&(doc!==d||n>ocrAhead(d))){if(doc!==d&&++away>3)break;await new Promise(r=>setTimeout(r,1500))}
+      if(run.cancel||(first&&doc!==d))break; // left this PDF: stop; it picks up again when reopened
       const page=await pdf.getPage(n),vp0=page.getViewport({scale:1});
-      const sc=Math.min(4,3000/Math.max(vp0.width,vp0.height)),vp=page.getViewport({scale:sc});
+      const sc=Math.min(3,(PHONE?1800:2400)/Math.max(vp0.width,vp0.height)),vp=page.getViewport({scale:sc});
       const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
       await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;page.cleanup();
       const r=await worker.recognize(c,{},{text:true,blocks:true});
@@ -579,7 +586,7 @@ async function alignSent(i){
   if(prev&&prev.end&&prev.end.page>=s.page&&prev.end.page<=s.page+2){page=prev.end.page;pos=prev.end.pos}
   const stream=[];
   for(let p=page;p<=page+2;p++){const t=await getPW(p);t.forEach((tk,k)=>stream.push({p,k,tk}))}
-  const ws=s.words.map(w=>nrm(w.textContent)),boxes=[];let c=pos,end=null;
+  const ws=wordList(s.text).map(nrm),boxes=[];let c=pos,end=null;
   for(let wi=0;wi<ws.length;wi++){const w=ws[wi];let hit=-1,len=1;
     if(w)for(let j=c;j<Math.min(stream.length,c+400);j++){
       const t=stream[j].tk[0];let L=0;
@@ -605,7 +612,7 @@ async function pvSetup(){
   const box=$('pages'),v=(await pdf.getPage(1)).getViewport({scale:1});
   if(doc!==d)return;
   for(let n=1;n<=pdf.numPages;n++){const el=document.createElement('div');el.className='pg';el.dataset.n=n;el.style.aspectRatio=v.width+'/'+v.height;el.innerHTML=`<span class="pn">${n}</span>`;box.appendChild(el);pgEls[n]=el}
-  pvObs=new IntersectionObserver(es=>es.forEach(e=>{const n=+e.target.dataset.n;if(e.isIntersecting)renderPage(n);else unrender(n)}),{rootMargin:'1500px 0px'});
+  pvObs=new IntersectionObserver(es=>es.forEach(e=>{const n=+e.target.dataset.n;if(e.isIntersecting)renderPage(n);else unrender(n)}),{rootMargin:'700px 0px'});
   pgEls.forEach(el=>el&&pvObs.observe(el));
   $('viewSw').hidden=false;
   setView(store.get('view','pages'));
@@ -624,7 +631,7 @@ async function renderPage(n){
   try{
     const page=await pdf.getPage(n),v1=page.getViewport({scale:1}),el=pgEls[n];if(!el||rendered.get(n)===undefined)return;
     el.style.aspectRatio=v1.width+'/'+v1.height;
-    const vp=page.getViewport({scale:(el.clientWidth||680)*Math.min(2,devicePixelRatio||1)/v1.width});
+    const vp=page.getViewport({scale:(el.clientWidth||680)*Math.min(PHONE?1.5:2,devicePixelRatio||1)/v1.width});
     const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);
     const task=page.render({canvasContext:c.getContext('2d'),viewport:vp});rendered.set(n,task);
     await task.promise;
@@ -684,7 +691,7 @@ addEventListener('drop',e=>{if($('home').hidden)return;e.preventDefault();docume
 /* ================= ROUTING ================= */
 window.onhashchange=route;
 function route(){
-  stop();closeSheet();pvOff();
+  stop();closeSheet();pvOff();dropClips(true);if(audio.src&&audio.src!==SILENT)audio.removeAttribute('src');
   let url=decodeURIComponent(location.hash.slice(1));
   const q=new URLSearchParams(location.search).get('url');if(!url&&q){location.replace('#'+encodeURIComponent(q));return}
   if(!url){$('reader').hidden=true;$('player').hidden=true;$('backnow').hidden=true;$('home').hidden=false;showHome();document.title='Read along';return}
@@ -796,10 +803,10 @@ function render(){
   const siteHTML=`<img src="${fav(doc.url)}" alt=""><span>${esc(doc.site)}</span>`;
   $('topSite').innerHTML=siteHTML;$('artSite').innerHTML=siteHTML;$('orig').href=doc.pdf?'#':doc.url;$('orig').style.display=doc.pdf?'none':'';
   $('artTitle').textContent='';
-  const art=$('art');art.innerHTML='';sents=[];listEl=null;curPage=0;
+  const art=$('art');art.innerHTML='';sents=[];cum=[0];curWord=null;marked=-1;listEl=null;curPage=0;
   addText($('artTitle'),null,doc.title);curPage=1;
   renderBlocks(doc.blocks);
-  doc.words=sents.reduce((n,s)=>n+s.words.length,0);
+  doc.words=cum[cum.length-1];
   ocrStatus();
   $('facts').innerHTML=factsHTML();
   const pos=store.get('pos:'+doc.url,{i:0});
@@ -826,28 +833,54 @@ function renderBlocks(blocks){
 function appendBlocks(blocks){
   if(!blocks.length)return;
   renderBlocks(blocks);
-  doc.words=sents.reduce((n,s)=>n+s.words.length,0);
+  doc.words=cum[cum.length-1];
   $('facts').innerHTML=factsHTML();
   if(!playing)mark();
   if(waitingMore&&sents[idx]){waitingMore=false;$('play').classList.remove('wait');if(playing)play()}
 }
+// Very long "sentences" (common in PDFs) are split at commas or spaces, so each clip stays short:
+// voices start sooner, nothing gets cut off, and phones do less work at once.
+function chunks(seg){
+  const MAX=220;if(seg.length<=MAX)return[seg];
+  const out=[];let rest=seg;
+  while(rest.length>MAX){
+    const part=rest.slice(0,MAX);
+    let cut=Math.max(part.lastIndexOf(', '),part.lastIndexOf('; '),part.lastIndexOf(': '));
+    if(cut<MAX*0.4)cut=part.lastIndexOf(' ');
+    if(cut<MAX*0.3)cut=MAX-1;
+    out.push(rest.slice(0,cut+1));rest=rest.slice(cut+1);
+  }
+  if(rest.trim())out.push(rest);
+  return out;
+}
+const wordList=t=>{const a=[];for(const w of wordSeg.segment(t))if(w.isWordLike)a.push(w.segment);return a};
+// Each sentence is plain text until it is being read. Only then are its words wrapped,
+// so long articles and books don't fill the page with hundreds of thousands of elements.
 function addText(parent,tag,text,cls){
   const el=tag?document.createElement(tag):parent;if(cls)el.className=cls;
   const heading=!tag||/^h/.test(tag);
-  for(const {segment} of sentSeg.segment(text)){
+  for(const {segment:whole} of sentSeg.segment(text))for(const segment of chunks(whole)){
     if(!segment.trim())continue;
-    const s=document.createElement('span');s.className='s';const i=sents.length;s.dataset.i=i;
-    const words=[];
-    for(const w of wordSeg.segment(segment)){
-      if(w.isWordLike){const sp=document.createElement('span');sp.className='w';sp.textContent=w.segment;s.appendChild(sp);words.push(sp)}
-      else s.appendChild(document.createTextNode(w.segment));
-    }
-    if(!words.length){el.appendChild(document.createTextNode(segment));continue}
+    const wc=wordList(segment).length;
+    if(!wc){el.appendChild(document.createTextNode(segment));continue}
+    const s=document.createElement('span');s.className='s';const i=sents.length;s.dataset.i=i;s.textContent=segment;
     el.appendChild(s);el.appendChild(document.createTextNode(' '));
-    sents.push({el:s,text:segment,words,heading,page:curPage,i});
+    sents.push({el:s,text:segment,wc,heading,page:curPage,i,words:null});
+    cum.push(cum[cum.length-1]+wc);
   }
   if(tag)parent.appendChild(el);
 }
+let cum=[0]; // cum[i] = words before sentence i
+function wrapWords(s){
+  if(s.words)return s.words;
+  const words=[];s.el.textContent='';
+  for(const w of wordSeg.segment(s.text)){
+    if(w.isWordLike){const sp=document.createElement('span');sp.className='w';sp.textContent=w.segment;s.el.appendChild(sp);words.push(sp)}
+    else s.el.appendChild(document.createTextNode(w.segment));
+  }
+  return s.words=words;
+}
+function unwrapWords(s){if(!s||!s.words)return;s.words=null;s.el.textContent=s.text}
 document.addEventListener('click',e=>{const s=e.target.closest('.s');if(!s||$('reader').hidden)return;idx=+s.dataset.i;userScrollAt=0;newEpoch();unlock();play()});
 
 /* ================= VOICES ================= */
@@ -858,8 +891,8 @@ const LIGHT=[['en_US-lessac-medium','Lessac','US · clear'],['en_US-amy-medium',
   .map(([v,n,d])=>({id:'p:'+v,e:'p',v,name:n,desc:d}));
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
 const quality=v=>/premium/i.test(v.name)?0:/enhanced|neural|natural|siri/i.test(v.name)?1:/^google/i.test(v.name)?2:/samantha|daniel|karen|moira|rishi|tessa|serena|veena|ava|zoe|evan|nathan|aaron|nicky|allison|susan|tom/i.test(v.name)?3:4;
-let hasGPU=null;
-(async()=>{try{hasGPU=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch{hasGPU=false}renderVoices()})();
+let hasGPU=PHONE?false:null;
+(async()=>{if(PHONE)return;try{hasGPU=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch{hasGPU=false}renderVoices()})();
 function loadVoices(){
   const all=synth?synth.getVoices():[];
   voices=all.filter(v=>/^en[-_]/i.test(v.lang)&&!NOVELTY.test(v.name));
@@ -870,11 +903,11 @@ function loadVoices(){
   renderVoices();
 }
 const ALL=()=>[...STUDIO,...LIGHT,...voices];
-const defaultVoice=()=>hasGPU===false?'p:en_US-lessac-medium':'k:af_heart';
+const defaultVoice=()=>PHONE||hasGPU===false?'p:en_US-lessac-medium':'k:af_heart';
 function curSel(){
   const id=store.get('voice2',null);
   let v=ALL().find(x=>x.id===id);
-  if(v&&v.e==='k'&&hasGPU===false)v=null;
+  if(v&&v.e==='k'&&(PHONE||hasGPU===false))v=null;
   return v||ALL().find(x=>x.id===defaultVoice());
 }
 const accent=l=>({US:'US',GB:'UK',IN:'India',AU:'Australia',IE:'Ireland',ZA:'South Africa',NZ:'New Zealand',SG:'Singapore'}[l.split(/[-_]/)[1]]||l);
@@ -921,7 +954,7 @@ function renderVoices(){
   ${voices.length?`<details class="dev"${cur.e==='d'?' open':''}><summary>Built-in voices (${voices.length}) · sound more robotic</summary><div class="vlist">${voices.map(v=>vrow(v,cur)).join('')}</div></details>`:''}
 
   ${studioOK&&!getL.length?'':`<h4>Not downloaded yet</h4>`}
-  ${studioOK?'':`<div class="pack${noGPU?' off':''}"><div><b>Studio voices <span class="tag">MOST NATURAL</span></b><span>${noGPU?'This browser can’t run them. Try Chrome on a laptop, or Safari on iOS 26.':'Heart, Bella, Michael, Fenrir, Emma, George. One download (330 MB) gets all 6. Use Wi-Fi.'}</span></div>
+  ${studioOK?'':`<div class="pack${noGPU?' off':''}"><div><b>Studio voices <span class="tag">MOST NATURAL</span></b><span>${PHONE?'Laptop only. They are too heavy for phones and make them heat up.':noGPU?'This browser can’t run them. Try Chrome on a laptop.':'Heart, Bella, Michael, Fenrir, Emma, George. One download (330 MB) gets all 6. Use Wi-Fi.'}</span></div>
     ${noGPU?'':kpct!=null?`<span class="st ing">${kpct}%</span>`:`<button class="st get" data-g="k:af_heart">↓ 330 MB</button>`}</div>`}
   ${getL.length?`<p class="vgroup" style="margin-top:12px">Light voices work on any phone. About 60 MB each.</p><div class="vlist">${getL.map(v=>vrow(v,cur)).join('')}</div>`:''}`;
   updateNow();
@@ -995,7 +1028,7 @@ function clip(i){
 }
 function dropClips(all){
   for(const [i,c] of clips){
-    if(all||(!c.done)||i<idx-2||i>idx+6){if(c.url)URL.revokeObjectURL(c.url);clips.delete(i)}
+    if(all||(!c.done)||i<idx-1||i>idx+3){if(c.url)URL.revokeObjectURL(c.url);clips.delete(i)}
   }
 }
 function newEpoch(){epoch++;W.postMessage({type:'epoch',n:epoch});dropClips(false)}
@@ -1008,15 +1041,15 @@ function prepProgress(d){
 }
 function wordTimes(s){
   // share the clip's length across words by length, with extra time after punctuation
-  const w=s.words.map(x=>{const t=x.textContent;return t.length+1.2+(/[,;:]$/.test(t)?2.5:/[.!?]$/.test(t)?3.5:0)});
+  const w=wordList(s.text).map(t=>{return t.length+1.2+(/[,;:]$/.test(t)?2.5:/[.!?]$/.test(t)?3.5:0)});
   const tot=w.reduce((a,b)=>a+b,0);let acc=0;return w.map(x=>(acc+=x)/tot);
 }
 function tick(s,my){
-  cancelAnimationFrame(tickRAF);const ends=wordTimes(s);
-  const step=()=>{if(my!==gen||audio.paused)return;
-    const d=audio.duration;if(d&&isFinite(d)){const f=(audio.currentTime-0.08)/(d-0.25);let n=ends.findIndex(e=>e>f);lightWord(s,n<0?ends.length-1:n)}
-    tickRAF=requestAnimationFrame(step)};
-  tickRAF=requestAnimationFrame(step);
+  clearInterval(tickRAF);const ends=wordTimes(s);
+  const step=()=>{if(my!==gen||audio.paused){clearInterval(tickRAF);return}
+    if(document.hidden)return;
+    const d=audio.duration;if(d&&isFinite(d)){const f=(audio.currentTime-0.08)/(d-0.25);let n=ends.findIndex(e=>e>f);lightWord(s,n<0?ends.length-1:n)}};
+  step();tickRAF=setInterval(step,90);
 }
 async function playNeural(){
   const s=sents[idx];if(!s){stop();return}
@@ -1025,7 +1058,7 @@ async function playNeural(){
     audio.playbackRate=rate();audio.play().then(()=>tick(s,my)).catch(()=>{});return}
   if(audio.src!==SILENT)audio.pause();
   const c=clip(idx);
-  for(let k=1;k<=2;k++)if(sents[idx+k])clip(idx+k);
+  for(let k=1;k<=(PHONE?1:2);k++)if(sents[idx+k])clip(idx+k);
   if(!c.done){$('play').classList.add('wait');prepFor=curSel();
     setTimeout(()=>{if(my===gen&&!c.done&&$('prep').hidden)showPrep(`<b>Getting ${esc(curSel().name)} ready…</b><small>The first time takes a moment.</small>`)},1200)}
   let url;
@@ -1033,7 +1066,7 @@ async function playNeural(){
   if(my!==gen)return;
   hidePrep();$('play').classList.remove('wait');
   audioIdx=idx;audio.src=url;audio.playbackRate=rate();
-  audio.onended=()=>{if(my!==gen)return;cancelAnimationFrame(tickRAF);advance(s,my)};
+  audio.onended=()=>{if(my!==gen)return;clearInterval(tickRAF);advance(s,my)};
   try{await audio.play()}catch(e){if(my===gen){playing=false;setIcon();keepAwake(false)}return}
   if(my===gen)tick(s,my);else audio.pause();
 }
@@ -1082,7 +1115,11 @@ function play(){
   if(curSel().e!=='d'){synth&&synth.cancel();clearTimeout(fallbackT);return playNeural()}
   audio.pause();
   if(!synth){alert('This browser cannot read aloud.');return}
+  // Chrome can silently drop a sentence spoken right after cancel(), so wait a moment when something was playing
+  const busy=synth.speaking||synth.pending;
   synth.cancel();clearTimeout(fallbackT);
+  if(busy&&!play.retry){play.retry=true;const g=gen;setTimeout(()=>{play.retry=false;if(g===gen)play()},80);return}
+  play.retry=false;
   const s=sents[idx];if(!s){stop();return}
   playing=true;setIcon();$('startBtn').hidden=true;keepAwake(true);
   const my=++gen;mark();follow();
@@ -1105,15 +1142,19 @@ function advance(s,my){
   else{idx=sents.length;save();finished()}
 }
 function wordAt(orig,ci){const sp=speakable(orig);let n=0;for(const w of wordSeg.segment(sp)){if(w.index>ci)break;if(w.isWordLike)n++}return Math.max(0,n-1)}
-function lightWord(s,n){const w=s.words[Math.min(n,s.words.length-1)];if(w&&w===curWord)return;if(curWord)curWord.classList.remove('on');if(w){w.classList.add('on');curWord=w}if(pv)pvWord(s.i,Math.min(n,s.words.length-1))}
-function estimate(s,my){const cps=14.5*rate();let t=0;s.words.forEach((w,i)=>{setTimeout(()=>{if(my===gen&&playing)lightWord(s,i)},t*1000);t+=(w.textContent.length+1.3)/cps})}
-function pause(){playing=false;gen++;audio.pause();cancelAnimationFrame(tickRAF);synth&&synth.cancel();clearTimeout(fallbackT);setIcon();save();keepAwake(false)}
-function stop(){playing=false;gen++;audio.pause();audioIdx=-1;cancelAnimationFrame(tickRAF);hidePrep();synth&&synth.cancel();clearTimeout(fallbackT);setIcon();keepAwake(false)}
-function finished(){stop();pvSent(-1);sents.forEach(s=>s.el.classList.remove('on'));if(curWord)curWord.classList.remove('on');mark(true);$('doneCard').hidden=false;$('doneCard').scrollIntoView({behavior:'smooth',block:'center'})}
+function lightWord(s,n){const ws=wrapWords(s),w=ws[Math.min(n,ws.length-1)];if(w&&w===curWord)return;if(curWord)curWord.classList.remove('on');if(w){w.classList.add('on');curWord=w}if(pv)pvWord(s.i,Math.min(n,ws.length-1))}
+function estimate(s,my){const cps=14.5*rate();let t=0;wordList(s.text).forEach((w,i)=>{setTimeout(()=>{if(my===gen&&playing)lightWord(s,i)},t*1000);t+=(w.length+1.3)/cps})}
+function pause(){playing=false;gen++;audio.pause();clearInterval(tickRAF);synth&&synth.cancel();clearTimeout(fallbackT);setIcon();save();keepAwake(false)}
+function stop(){playing=false;gen++;audio.pause();audioIdx=-1;clearInterval(tickRAF);hidePrep();synth&&synth.cancel();clearTimeout(fallbackT);setIcon();keepAwake(false)}
+function finished(){stop();pvSent(-1);if(curWord)curWord.classList.remove('on');curWord=null;mark(true);$('doneCard').hidden=false;$('doneCard').scrollIntoView({behavior:'smooth',block:'center'})}
 function setIcon(){if($('sheet').classList.contains('open'))renderVoices();$('pi').innerHTML=playing?PAUSE:PLAY;$('play').title=playing?'Pause':'Play';if(!playing)$('play').classList.remove('wait')}
-function wordsBefore(i){let n=0;for(let k=0;k<i&&k<sents.length;k++)n+=sents[k].words.length;return n}
+function wordsBefore(i){return cum[Math.max(0,Math.min(i,sents.length))]}
+let marked=-1;
 function mark(end){
-  sents.forEach((s,i)=>{s.el.classList.toggle('on',i===idx&&!end);s.el.classList.toggle('done',i<idx)});
+  const to=end?sents.length:idx,from=marked<0?0:Math.min(marked,to),upto=marked<0?sents.length:Math.max(marked,to)+1;
+  for(let i=from;i<upto&&i<sents.length;i++){const s=sents[i];s.el.classList.toggle('on',i===idx&&!end);s.el.classList.toggle('done',i<idx)}
+  if(marked>=0&&marked!==idx)unwrapWords(sents[marked]);
+  marked=idx;
   if(curWord&&(!sents[idx]||!sents[idx].el.contains(curWord))){curWord.classList.remove('on');curWord=null}
   if(pv)pvSent(end?-1:idx);
   const done=end?doc.words:wordsBefore(idx),pct=doc.words?Math.round(done/doc.words*100):0;
@@ -1146,7 +1187,7 @@ $('back').onclick=()=>{location.hash=''};
 $('nextArt').onclick=()=>{location.hash=''};
 // scrub
 (()=>{const t=$('track');let drag=false;
-  const at=e=>{const r=t.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));let target=f*doc.words,n=0,i=sents.findIndex(s=>(n+=s.words.length)>=target);return i<0?sents.length-1:i};
+  const at=e=>{const r=t.getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));let target=f*doc.words,i=sents.findIndex((s,k)=>cum[k+1]>=target);return i<0?sents.length-1:i};
   t.addEventListener('pointerdown',e=>{drag=true;t.setPointerCapture(e.pointerId);idx=at(e);mark()});
   t.addEventListener('pointermove',e=>{if(drag){idx=at(e);mark()}});
   t.addEventListener('pointerup',()=>{if(!drag)return;drag=false;newEpoch();save();if(playing)play();else follow(true)});
