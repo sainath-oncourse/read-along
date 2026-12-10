@@ -230,8 +230,8 @@ details.dev summary::after{content:" ▾"}
   </div>
   <details class="tip" id="tip"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg>About the voices</summary>
     <p>The voices are free, open-source AI voices that run on your own phone or laptop. Nothing is sent anywhere and nothing is charged.</p>
-    <p><b>Studio voices</b> sound the most human. They are for laptops only (Chrome works best) and need a one-time 330 MB download, so use Wi-Fi the first time.</p>
-    <p><b>Light voices</b> work on any phone and are the default there. The first one is a one-time download of about 90 MB; each extra voice is about 60 MB.</p>
+    <p><b>Studio voices</b> sound the most human. They need a newer browser (Chrome, or Safari on iOS 26) and a one-time 330 MB download, so use Wi-Fi the first time. On a phone they use more battery than Light voices.</p>
+    <p><b>Light voices</b> work on any phone and use less battery. The first one is a one-time download of about 90 MB; each extra voice is about 60 MB.</p>
     <p>After the first download, the voice starts instantly and works offline. Change voice from the <b>Voice</b> button while listening.</p>
   </details>
   <p class="foot">Free. Your articles and progress stay on this device.</p>
@@ -294,7 +294,7 @@ const fav=u=>String(u).startsWith('pdf:')?PDF_ICON:`https://www.google.com/s2/fa
 const synth=window.speechSynthesis;
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>';
 const SPEEDS=[0.8,0.9,1,1.1,1.25,1.5,1.75];
-// Phones and tablets: no Studio voices (a 330 MB GPU model is what made phones heat up and stall)
+// Phones and tablets: lighter settings (fewer sentences prepared ahead, lighter page images)
 const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))||matchMedia('(pointer:coarse)').matches;
 
 let doc=null,sents=[],idx=0,playing=false,gen=0,curWord=null,fallbackT=null,gotBoundary=false,userScrollAt=0,lastAct=0,wake=null,voices=[];
@@ -891,8 +891,8 @@ const LIGHT=[['en_US-lessac-medium','Lessac','US · clear'],['en_US-amy-medium',
   .map(([v,n,d])=>({id:'p:'+v,e:'p',v,name:n,desc:d}));
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
 const quality=v=>/premium/i.test(v.name)?0:/enhanced|neural|natural|siri/i.test(v.name)?1:/^google/i.test(v.name)?2:/samantha|daniel|karen|moira|rishi|tessa|serena|veena|ava|zoe|evan|nathan|aaron|nicky|allison|susan|tom/i.test(v.name)?3:4;
-let hasGPU=PHONE?false:null;
-(async()=>{if(PHONE)return;try{hasGPU=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch{hasGPU=false}renderVoices()})();
+let hasGPU=null;
+(async()=>{try{hasGPU=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch{hasGPU=false}renderVoices()})();
 function loadVoices(){
   const all=synth?synth.getVoices():[];
   voices=all.filter(v=>/^en[-_]/i.test(v.lang)&&!NOVELTY.test(v.name));
@@ -903,11 +903,11 @@ function loadVoices(){
   renderVoices();
 }
 const ALL=()=>[...STUDIO,...LIGHT,...voices];
-const defaultVoice=()=>PHONE||hasGPU===false?'p:en_US-lessac-medium':'k:af_heart';
+const defaultVoice=()=>hasGPU===false?'p:en_US-lessac-medium':'k:af_heart';
 function curSel(){
   const id=store.get('voice2',null);
   let v=ALL().find(x=>x.id===id);
-  if(v&&v.e==='k'&&(PHONE||hasGPU===false))v=null;
+  if(v&&v.e==='k'&&hasGPU===false)v=null;
   return v||ALL().find(x=>x.id===defaultVoice());
 }
 const accent=l=>({US:'US',GB:'UK',IN:'India',AU:'Australia',IE:'Ireland',ZA:'South Africa',NZ:'New Zealand',SG:'Singapore'}[l.split(/[-_]/)[1]]||l);
@@ -954,7 +954,7 @@ function renderVoices(){
   ${voices.length?`<details class="dev"${cur.e==='d'?' open':''}><summary>Built-in voices (${voices.length}) · sound more robotic</summary><div class="vlist">${voices.map(v=>vrow(v,cur)).join('')}</div></details>`:''}
 
   ${studioOK&&!getL.length?'':`<h4>Not downloaded yet</h4>`}
-  ${studioOK?'':`<div class="pack${noGPU?' off':''}"><div><b>Studio voices <span class="tag">MOST NATURAL</span></b><span>${PHONE?'Laptop only. They are too heavy for phones and make them heat up.':noGPU?'This browser can’t run them. Try Chrome on a laptop.':'Heart, Bella, Michael, Fenrir, Emma, George. One download (330 MB) gets all 6. Use Wi-Fi.'}</span></div>
+  ${studioOK?'':`<div class="pack${noGPU?' off':''}"><div><b>Studio voices <span class="tag">MOST NATURAL</span></b><span>${noGPU?'This browser can’t run them. Try Chrome, or Safari on iOS 26.':'Heart, Bella, Michael, Fenrir, Emma, George. One download (330 MB) gets all 6. Use Wi-Fi.'}</span></div>
     ${noGPU?'':kpct!=null?`<span class="st ing">${kpct}%</span>`:`<button class="st get" data-g="k:af_heart">↓ 330 MB</button>`}</div>`}
   ${getL.length?`<p class="vgroup" style="margin-top:12px">Light voices work on any phone. About 60 MB each.</p><div class="vlist">${getL.map(v=>vrow(v,cur)).join('')}</div>`:''}`;
   updateNow();
