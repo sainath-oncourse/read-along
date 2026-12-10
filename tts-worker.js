@@ -10,13 +10,8 @@ const ORT_DIR = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/';
 const PHON_JS = 'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.4/dist/piper-o91UDS6e.js';
 const PHON_WASM = 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize';
 const HF = 'https://huggingface.co/diffusionstudio/piper-voices/resolve/main/';
-const PATHS = {
-  'en_US-lessac-medium': 'en/en_US/lessac/medium/en_US-lessac-medium.onnx',
-  'en_US-amy-medium': 'en/en_US/amy/medium/en_US-amy-medium.onnx',
-  'en_US-ryan-medium': 'en/en_US/ryan/medium/en_US-ryan-medium.onnx',
-  'en_GB-cori-medium': 'en/en_GB/cori/medium/en_GB-cori-medium.onnx',
-  'en_GB-alan-medium': 'en/en_GB/alan/medium/en_GB-alan-medium.onnx',
-};
+// en_US-lessac-medium -> en/en_US/lessac/medium/en_US-lessac-medium.onnx
+const pathOf = (id) => { const [region, name, q] = id.split('-'); return `${region.split('_')[0]}/${region}/${name}/${q}/${id}.onnx`; };
 
 let kokoroP = null;
 let chain = Promise.resolve(); // one job at a time
@@ -96,10 +91,7 @@ async function stored() {
   try {
     const names = new Set();
     for await (const n of (await dir()).keys()) names.add(n);
-    for (const [id, p] of Object.entries(PATHS)) {
-      const f = fname(p);
-      if (names.has(f) && names.has(f + '.json')) out.push(id);
-    }
+    for (const n of names) if (n.endsWith('.onnx') && names.has(n + '.json')) out.push(n.slice(0, -5));
   } catch {}
   return out;
 }
@@ -145,8 +137,8 @@ async function piper(voice) {
   if (piperCur && piperCur.voice === voice) return piperCur;
   if (piperLoading && piperLoading.voice === voice) return piperLoading.p;
   const p = (async () => {
-    const path = PATHS[voice];
-    if (!path) throw new Error('unknown voice');
+    if (!/^[a-z]{2}_[A-Z]{2}-[a-z0-9_]+-(x_low|low|medium|high)$/.test(voice)) throw new Error('unknown voice');
+    const path = pathOf(voice);
     const prog = progress('p', voice);
     const [o, , cfgBlob, model] = await Promise.all([
       ort(), phonemizer(), getFile(HF + path + '.json'), getFile(HF + path, prog),

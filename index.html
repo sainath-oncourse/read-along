@@ -231,7 +231,7 @@ details.dev summary::after{content:" ▾"}
   <details class="tip" id="tip"><summary><svg class="i" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 20h5"/></svg>About the voices</summary>
     <p>The voices are free, open-source AI voices that run on your own phone or laptop. Nothing is sent anywhere and nothing is charged.</p>
     <p><b>Studio voices</b> sound the most human. They need a newer browser (Chrome, or Safari on iOS 26) and a one-time 330 MB download, so use Wi-Fi the first time. On a phone they use more battery than Light voices.</p>
-    <p><b>Light voices</b> work on any phone and use less battery. The first one is a one-time download of about 90 MB; each extra voice is about 60 MB.</p>
+    <p><b>Light voices</b> work on any phone and use less battery. <b>Amy</b> is the default on phones and sounds almost as natural as the Studio voices. The first one is a one-time download of about 90 MB; each extra voice is about 60 MB.</p>
     <p>After the first download, the voice starts instantly and works offline. Change voice from the <b>Voice</b> button while listening.</p>
   </details>
   <p class="foot">Free. Your articles and progress stay on this device.</p>
@@ -887,7 +887,8 @@ document.addEventListener('click',e=>{const s=e.target.closest('.s');if(!s||$('r
 // Studio = Kokoro (needs WebGPU), Light = Piper (any device), Device = the browser's own voices.
 const STUDIO=[['af_heart','Heart','US · warm and clear'],['af_bella','Bella','US · bright'],['am_michael','Michael','US · calm'],['am_fenrir','Fenrir','US · deep'],['bf_emma','Emma','UK · soft'],['bm_george','George','UK · steady']]
   .map(([v,n,d])=>({id:'k:'+v,e:'k',v,name:n,desc:d}));
-const LIGHT=[['en_US-lessac-medium','Lessac','US · clear'],['en_US-amy-medium','Amy','US · friendly'],['en_US-ryan-medium','Ryan','US · relaxed'],['en_GB-cori-medium','Cori','UK · gentle'],['en_GB-alan-medium','Alan','UK · plain']]
+// Ranked by a naturalness test (UTMOS) and a speech-to-text clarity check; Amy scored close to the Studio voices.
+const LIGHT=[['en_US-amy-medium','Amy','US · warm, most natural'],['en_US-ryan-medium','Ryan','US · relaxed'],['en_GB-jenny_dioco-medium','Jenny','UK · bright'],['en_US-hfc_female-medium','Harper','US · calm'],['en_US-bryce-medium','Bryce','US · easygoing'],['en_US-lessac-medium','Lessac','US · plain']]
   .map(([v,n,d])=>({id:'p:'+v,e:'p',v,name:n,desc:d}));
 const NOVELTY=/^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley)\b/i;
 const quality=v=>/premium/i.test(v.name)?0:/enhanced|neural|natural|siri/i.test(v.name)?1:/^google/i.test(v.name)?2:/samantha|daniel|karen|moira|rishi|tessa|serena|veena|ava|zoe|evan|nathan|aaron|nicky|allison|susan|tom/i.test(v.name)?3:4;
@@ -903,7 +904,9 @@ function loadVoices(){
   renderVoices();
 }
 const ALL=()=>[...STUDIO,...LIGHT,...voices];
-const defaultVoice=()=>hasGPU===false?'p:en_US-lessac-medium':'k:af_heart';
+// Phones default to Amy: natural-sounding and light. Laptops with a GPU default to the Studio voice.
+const defaultVoice=()=>PHONE||hasGPU===false?'p:en_US-amy-medium':'k:af_heart';
+if(PHONE&&!store.get('mig-amy',false)){store.set('mig-amy',true);store.set('voice2','p:en_US-amy-medium')} // one-time switch to the new phone default
 function curSel(){
   const id=store.get('voice2',null);
   let v=ALL().find(x=>x.id===id);
@@ -956,7 +959,7 @@ function renderVoices(){
   ${studioOK&&!getL.length?'':`<h4>Not downloaded yet</h4>`}
   ${studioOK?'':`<div class="pack${noGPU?' off':''}"><div><b>Studio voices <span class="tag">MOST NATURAL</span></b><span>${noGPU?'This browser can’t run them. Try Chrome, or Safari on iOS 26.':'Heart, Bella, Michael, Fenrir, Emma, George. One download (330 MB) gets all 6. Use Wi-Fi.'}</span></div>
     ${noGPU?'':kpct!=null?`<span class="st ing">${kpct}%</span>`:`<button class="st get" data-g="k:af_heart">↓ 330 MB</button>`}</div>`}
-  ${getL.length?`<p class="vgroup" style="margin-top:12px">Light voices work on any phone. About 60 MB each.</p><div class="vlist">${getL.map(v=>vrow(v,cur)).join('')}</div>`:''}`;
+  ${getL.length?`<p class="vgroup" style="margin-top:12px">Light voices work on any phone. About 60 MB each. <a href="voices.html" target="_blank" style="color:var(--accent)">Hear samples</a></p><div class="vlist">${getL.map(v=>vrow(v,cur)).join('')}</div>`:''}`;
   updateNow();
 }
 function updateNow(){
