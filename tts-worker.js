@@ -177,7 +177,10 @@ function wav(pcm, rate) {
   v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
   v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
   s(36, 'data'); v.setUint32(40, n * 2, true);
-  for (let i = 0, p = 44; i < n; i++, p += 2) { const x = Math.max(-1, Math.min(1, pcm[i])); v.setInt16(p, x < 0 ? x * 32768 : x * 32767, true); }
+  // same loudness for every voice and sentence (some voices come out much quieter than others)
+  let peak = 0; for (let i = 0; i < n; i++) { const a = Math.abs(pcm[i]); if (a > peak) peak = a; }
+  const gain = peak > 0.01 ? Math.min(2.5, 0.89 / peak) : 1;
+  for (let i = 0, p = 44; i < n; i++, p += 2) { const x = Math.max(-1, Math.min(1, pcm[i] * gain));v.setInt16(p, x < 0 ? x * 32768 : x * 32767, true); }
   return new Blob([v.buffer], { type: 'audio/wav' });
 }
 async function piperSpeak(voice, text) {
